@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karima | Développeuse Web en formation</title>
+    <meta name="description" content="Portfolio de Karima, étudiante en première année de formation en développement web chez YouCode.">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+        @theme {
+            --font-sans: "Inter", sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+
+    <style>
+        /* Animations du portfolio */
+        @keyframes apparition-haut {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes flottement {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+        }
+        @keyframes flottement-leger {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        @keyframes pulsation {
+            0%, 100% { transform: scale(1); opacity: .45; }
+            50% { transform: scale(1.12); opacity: .75; }
+        }
+        @keyframes rotation-douce {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes fond-anime {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        /* Animation du contenu principal */
+        #accueil h1,
+        #accueil p,
+        #accueil .inline-flex,
+        #accueil .flex.flex-wrap {
+            animation: apparition-haut .9s ease both;
+        }
+        #accueil .inline-flex { animation-delay: .1s; }
+        #accueil h1 { animation-delay: .25s; }
+        #accueil p { animation-delay: .4s; }
+        #accueil .flex.flex-wrap { animation-delay: .55s; }
+        #accueil {
+            background-size: 200% 200%;
+            animation: fond-anime 12s ease-in-out infinite;
+        }
+        /* Avatar et éléments décoratifs en mouvement */
+        #accueil .flex.justify-center > .relative {
+            animation: flottement 5s ease-in-out infinite;
+        }
+        #accueil .flex.justify-center > .relative > div:first-child {
+            animation: pulsation 4s ease-in-out infinite;
+        }
+        #accueil .flex.justify-center > .relative > div:nth-last-child(2) {
+            animation: flottement-leger 4s ease-in-out infinite;
+        }
+        #accueil .flex.justify-center > .relative > div:last-child {
+            animation: flottement-leger 4.8s ease-in-out .5s infinite;
+        }
+        /* Apparition et mouvement des cartes */
+        #competences .grid > div,
+        #projets article,
+        #formation .space-y-6 > div {
+            animation: apparition-haut .8s ease both;
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+        #competences .grid > div:nth-child(2),
+        #projets article:nth-child(2),
+        #formation .space-y-6 > div:nth-child(2) { animation-delay: .12s; }
+        #competences .grid > div:nth-child(3),
+        #projets article:nth-child(3),
+        #formation .space-y-6 > div:nth-child(3) { animation-delay: .24s; }
+        #competences .grid > div:nth-child(4) { animation-delay: .36s; }
+        #competences .grid > div:nth-child(5) { animation-delay: .48s; }
+        #competences .grid > div:nth-child(6) { animation-delay: .6s; }
+        #competences .grid > div:hover,
+        #projets article:hover,
+        #formation .space-y-6 > div:hover {
+            transform: translateY(-9px) scale(1.02);
+            box-shadow: 0 20px 35px rgba(83, 52, 20, .15);
+        }
+        /* Les boutons et liens réagissent au survol */
+        a, button { -webkit-tap-highlight-color: transparent; }
+        a, button { transition: transform .25s ease, color .25s ease, background-color .25s ease; }
+        a:hover, button:hover { transform: translateY(-2px); }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#fffaf4] text-[#21180f] font-sans">
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-[#fff6ec]/95 backdrop-blur-md border-b border-[#ead8c4]">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#accueil" class="text-2xl font-extrabold text-[#704000]">
+                Karima<span class="text-[#21180f]"></span>
+            </a>
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-[#74675a]">
+                <a href="#accueil" class="hover:text-[#8a5200] transition">Accueil</a>
+                <a href="#apropos" class="hover:text-[#8a5200] transition">À propos</a>
+                <a href="#competences" class="hover:text-[#8a5200] transition">Compétences</a>
+                <a href="#projets" class="hover:text-[#8a5200] transition">Projets</a>
+                <a href="#formation" class="hover:text-[#8a5200] transition">Formation</a>
+            </div>
+            <a href="#contact"
+               class="hidden md:inline-flex bg-[#8a5200] text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#4a2b0b] transition">
+                Me contacter
+            </a>
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn"
+                    class="md:hidden text-[#21180f] text-2xl"
+                    aria-label="Ouvrir le menu"
+                    aria-expanded="false">
+                ☰
+            </button>
+        </nav>
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-[#ead8c4] bg-[#fffaf4] px-6 py-5">
+            <div class="flex flex-col gap-5 text-sm font-medium text-[#74675a]">
+                <a href="#accueil" class="mobile-link hover:text-[#8a5200]">Accueil</a>
+                <a href="#apropos" class="mobile-link hover:text-[#8a5200]">À propos</a>
+                <a href="#competences" class="mobile-link hover:text-[#8a5200]">Compétences</a>
+                <a href="#projets" class="mobile-link hover:text-[#8a5200]">Projets</a>
+                <a href="#formation" class="mobile-link hover:text-[#8a5200]">Formation</a>
+                <a href="#contact" class="mobile-link text-[#704000] font-semibold">Me contacter</a>
+            </div>
+        </div>
+    </header>
+    <!-- HERO SECTION -->
+    <main>
+        <section id="accueil" class="min-h-screen flex items-center pt-28 pb-16 bg-gradient-to-br from-[#fff6ec] via-[#fff0df]/50 to-[#ffddb9]">
+            <div class="max-w-7xl mx-auto px-6 w-full">
+                <div class="grid md:grid-cols-2 gap-14 items-center">
+                    <!-- Introduction -->
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-[#f3e2cf] text-[#704000] px-4 py-2 rounded-full text-sm font-semibold mb-7">
+                            <span class="w-2 h-2 bg-[#8a5200] rounded-full"></span>
+                            Développement Web · Première année chez YouCode
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-[#21180f]">
+                            Bonjour, je suis
+                            <span class="text-[#704000]">Karima.</span>
+                        </h1>
+                        <p class="mt-6 text-lg text-[#74675a] leading-relaxed max-w-lg">
+                            Je suis en première année de formation en développement web chez YouCode. J'apprends à créer des sites et des applications web à travers des exercices et des projets pratiques.
+                        </p>
+                        <div class="flex flex-wrap gap-4 mt-9">
+                            <a href="#projets"
+                               class="bg-[#8a5200] text-white px-7 py-3.5 rounded-xl font-semibold hover:bg-[#4a2b0b] transition shadow-lg shadow-[#704000]/20">
+                                Découvrir mes projets
+                            </a>
+                            <a href="#contact"
+                               class="border border-[#c9a77f] text-[#74675a] px-7 py-3.5 rounded-xl font-semibold hover:border-[#8a5200] hover:text-[#8a5200] transition">
+                                Me contacter
+                            </a>
+                        </div>
+                        <div class="flex items-center gap-5 mt-10 text-sm text-[#74675a]">
+                            <a href="https://github.com/karimaa-ab" target="_blank" rel="noopener noreferrer"
+                               class="hover:text-[#8a5200] transition font-medium">
+                                GitHub ↗
+                            </a>
+                            <span class="w-1 h-1 bg-[#c9a77f] rounded-full"></span>
+                            <a href="https://www.linkedin.com/in/karima-abouhafsse-05377b450/" target="_blank" rel="noopener noreferrer"
+                               class="hover:text-[#8a5200] transition font-medium">
+                                LinkedIn ↗
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Avatar -->
+                    <div class="flex justify-center">
+                        <div class="relative">
+                            <div class="absolute -inset-5 bg-[#c18a45]/20 rounded-full blur-2xl"></div>
+                            <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-br from-[#f3e2cf] to-[#ffddb9] border-8 border-white shadow-2xl flex items-center justify-center overflow-hidden">
+                                <div class="text-center">
+                                    <div class="w-32 h-32 sm:w-40 sm:h-40 mx-auto rounded-full bg-[#8a5200] flex items-center justify-center text-white text-6xl sm:text-7xl font-bold shadow-xl">
+                                        K
+                                    </div>
+                                    <p class="mt-5 text-[#4a2b0b] font-bold text-xl">
+                                        Karima
+                                    </p>
+                                    <p class="text-[#704000] text-sm mt-1">
+                                        Web Developer
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="absolute top-8 -right-5 bg-[#fffaf4] px-4 py-3 rounded-xl shadow-lg text-sm font-semibold text-[#704000]">
+
+                                ✦ Créativité
+
+                            </div>
+                            <div class="absolute bottom-8 -left-5 bg-[#fffaf4] px-4 py-3 rounded-xl shadow-lg text-sm font-semibold text-[#704000]">
+                                &lt;/&gt; Code
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ABOUT SECTION -->
+        <section id="apropos" class="py-24">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-14">
+                    <p class="text-[#704000] font-semibold text-sm uppercase tracking-widest">
+                        Découvrez mon parcours
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-[#21180f] mt-3">
+                        À propos de moi
+                    </h2>
+                    <div class="w-16 h-1 bg-[#8a5200] rounded-full mx-auto mt-5"></div>
+                </div>
+                <div class="max-w-3xl mx-auto text-center">
+                    <p class="text-[#74675a] leading-8 text-lg">
+                        Je suis Karima, actuellement en première année de formation en développement web chez YouCode.
+                        <br><br>
+                        Je découvre progressivement les technologies du web et je mets en pratique mes apprentissages à travers les projets réalisés pendant ma formation.
+                        <br><br>
+                        Mon objectif est de renforcer mes bases, d'améliorer ma logique de programmation et de continuer à progresser dans le développement web.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- SKILLS SECTION -->
+        <section id="competences" class="py-24 bg-[#fff0df]">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-14">
+
+                    <p class="text-[#704000] font-semibold text-sm uppercase tracking-widest">
+                        Ce que j’apprends
+                    </p>
+
+                    <h2 class="text-3xl sm:text-4xl font-bold text-[#21180f] mt-3">
+                        Technologies étudiées
+                    </h2>
+
+                    <div class="w-16 h-1 bg-[#8a5200] rounded-full mx-auto mt-5"></div>
+
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+
+                    <div class="bg-[#fffaf4] p-7 rounded-2xl border border-[#ead8c4] hover:border-[#c9a77f] hover:shadow-lg transition text-center">
+                        <div class="text-3xl mb-4">🌐</div>
+                        <h3 class="font-bold text-[#21180f]">HTML5</h3>
+                        <p class="text-sm text-[#74675a] mt-2">Bases de la structure web</p>
+                    </div>
+
+                    <div class="bg-[#fffaf4] p-7 rounded-2xl border border-[#ead8c4] hover:border-[#c9a77f] hover:shadow-lg transition text-center">
+                        <div class="text-3xl mb-4">🎨</div>
+                        <h3 class="font-bold text-[#21180f]">CSS3</h3>
+                        <p class="text-sm text-[#74675a] mt-2">Bases du style web</p>
+                    </div>
+
+                    <div class="bg-[#fffaf4] p-7 rounded-2xl border border-[#ead8c4] hover:border-[#c9a77f] hover:shadow-lg transition text-center">
+                        <div class="text-3xl mb-4">⚡</div>
+                        <h3 class="font-bold text-[#21180f]">JavaScript</h3>
+                        <p class="text-sm text-[#74675a] mt-2">Bases de la programmation</p>
+                    </div>
+
+                    <div class="bg-[#fffaf4] p-7 rounded-2xl border border-[#ead8c4] hover:border-[#c9a77f] hover:shadow-lg transition text-center">
+                        <div class="text-3xl mb-4">💨</div>
+                        <h3 class="font-bold text-[#21180f]">Tailwind CSS</h3>
+                        <p class="text-sm text-[#74675a] mt-2">Mise en page avec Tailwind</p>
+                    </div>
+
+                    <div class="bg-[#fffaf4] p-7 rounded-2xl border border-[#ead8c4] hover:border-[#c9a77f] hover:shadow-lg transition text-center">
+                        <div class="text-3xl mb-4">🔧</div>
+                        <h3 class="font-bold text-[#21180f]">Git</h3>
+                        <p class="text-sm text-[#74675a] mt-2">Gestion des versions</p>
+                    </div>
+
+                    <div class="bg-[#fffaf4] p-7 rounded-2xl border border-[#ead8c4] hover:border-[#c9a77f] hover:shadow-lg transition text-center">
+                        <div class="text-3xl mb-4">🐙</div>
+                        <h3 class="font-bold text-[#21180f]">GitHub</h3>
+                        <p class="text-sm text-[#74675a] mt-2">Dépôts et collaboration</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- PROJECTS SECTION -->
+        <section id="projets" class="py-24">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-14">
+                    <p class="text-[#704000] font-semibold text-sm uppercase tracking-widest">
+                        Ce que j'ai réalisé
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-[#21180f] mt-3">
+                        Mes projets
+                    </h2>
+                    <div class="w-16 h-1 bg-[#8a5200] rounded-full mx-auto mt-5"></div>
+                    <p class="text-[#74675a] mt-5">
+                        Quelques projets réalisés dans le cadre de mon apprentissage et de ma formation.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+
+                <!-- Project 1 : Karni -->
+                <article class="group bg-[#fffaf4] rounded-2xl border border-[#ead8c4] overflow-hidden hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                    <div class="h-48 bg-gradient-to-br from-[#704000] to-[#c18a45] flex items-center justify-center">
+                        <span class="text-5xl font-extrabold text-white">Karni.</span>
+                    </div>
+
+                    <div class="p-7">
+                        <span class="text-xs font-semibold text-[#704000] bg-[#f3e2cf] px-3 py-1.5 rounded-full">Application Web</span>
+
+                        <h3 class="text-xl font-bold text-[#21180f] mt-5">Karni</h3>
+
+                        <p class="text-[#74675a] text-sm leading-7 mt-3">
+                            Projet de carnet de crédit pour petits commerces, avec gestion des clients et suivi des opérations. Réalisé dans le cadre d'un travail en équipe.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mt-5">
+                            <span class="text-xs bg-[#f3e7da] px-3 py-2 rounded-lg">HTML</span>
+                            <span class="text-xs bg-[#f3e7da] px-3 py-2 rounded-lg">Tailwind CSS</span>
+                            <span class="text-xs bg-[#f3e7da] px-3 py-2 rounded-lg">JavaScript</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 mt-6">
+
+                          <a href="https://riadeinoo.github.io/karni/" target="_blank" rel="noopener noreferrer"
+                             class="bg-[#704000] text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#8a5200] transition">
+                             Voir le site ↗
+                          </a>
+
+                          <a href="https://github.com/riadeinoo/karni" target="_blank" rel="noopener noreferrer"
+                             class="border border-[#704000] text-[#704000] px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#f3e2cf] transition">
+                             Voir le code ↗
+                          </a>
+
+                        </div>
+                    </div>
+                </article>
+                <!-- Project 2 : Mizan -->
+                <article class="group bg-[#fffaf4] rounded-2xl border border-[#ead8c4] overflow-hidden hover:shadow-xl hover:-translate-y-1 transition duration-300">
+
+                    <div class="h-48 bg-gradient-to-br from-[#805018] to-[#c18a45] flex items-center justify-center">
+                        <span class="text-5xl font-extrabold text-white">Mizan.</span>
+                    </div>
+
+                    <div class="p-7">
+                        <span class="text-xs font-semibold text-[#704000] bg-[#f3e2cf] px-3 py-1.5 rounded-full">
+                            Gestion de produits
+                        </span>
+
+                        <h3 class="text-xl font-bold text-[#21180f] mt-5"> Mizan</h3>
+
+                        <p class="text-[#74675a] text-sm leading-7 mt-3">
+                            Projet de gestion de produits : ajout, modification, suppression, recherche et filtrage des produits à l'aide d'une API.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mt-5">
+                            <span class="text-xs bg-[#f3e7da] px-3 py-2 rounded-lg">HTML</span>
+                            <span class="text-xs bg-[#f3e7da] px-3 py-2 rounded-lg">Tailwind CSS</span>
+                            <span class="text-xs bg-[#f3e7da] px-3 py-2 rounded-lg">JavaScript</span>
+                            <span class="text-xs bg-[#f3e7da] px-3 py-2 rounded-lg">Fetch API</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <!-- Partie 1 -->
+                            <div class="mt-6 ">
+                                <h4 class="text-sm font-bold text-[#704000] mb-3">Partie 1</h4>
+
+                                <div class="flex flex-wrap gap-3">
+                                    <a href="https://karimaa-ab.github.io/Mizan/" target="_blank" rel="noopener noreferrer"
+                                       class="bg-[#704000] text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#8a5200] transition">
+                                       Voir le site ↗
+                                    </a>
+
+                                    <a href="https://github.com/karimaa-ab/Mizan.git" target="_blank" rel="noopener noreferrer"
+                                       class="border border-[#704000] text-[#704000] px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#f3e2cf] transition">
+                                       Voir le code ↗
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- Partie 2 -->
+                            <div class="mt-5">
+                                <h4 class="text-sm font-bold text-[#704000] mb-3">Partie 2</h4>
+
+                                <div class="flex flex-wrap gap-3">
+                                    <a href="https://karimaa-ab.github.io/MIZAN-2/" target="_blank" rel="noopener noreferrer"
+                                       class="bg-[#704000] text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#8a5200] transition">
+                                       Voir le site ↗
+                                    </a>
+
+                                    <a href="https://github.com/karimaa-ab/Mizan-2" target="_blank" rel="noopener noreferrer"
+                                       class="border border-[#704000] text-[#704000] px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#f3e2cf] transition">
+                                       Voir le code ↗
+                                    </a>
+                                </div>
+                            </div>
+                        </div>  
+
+                    </div>
+                </article>
+
+                <!-- Project 3 : Daret -->
+                <article class="group bg-[#fffaf4] rounded-2xl border border-[#ead8c4] overflow-hidden hover:shadow-xl hover:-translate-y-1 transition duration-300">
+
+                   <div class="h-48 bg-gradient-to-br from-[#704000] to-[#d7a66c] flex items-center justify-center">
+                        <span class="text-5xl font-extrabold text-white">Daret.</span>
+                    </div>
+
+                    <div class="p-7">
+                        <span class="text-xs font-semibold text-[#704000] bg-[#f3e2cf] px-3 py-1.5 rounded-full">Application Web</span>
+
+                        <h3 class="text-xl font-bold text-[#21180f] mt-5">Daret</h3>
+
+                        <p class="text-[#74675a] text-sm leading-7 mt-3">
+                            Projet d'apprentissage autour de la gestion de groupes d'épargne, avec un formulaire et des fonctionnalités de gestion.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mt-5">
+                            <span class="text-xs bg-[#f3e7da] px-3 py-2 rounded-lg">HTML</span>
+                            <span class="text-xs bg-[#f3e7da] px-3 py-2 rounded-lg">CSS</span>
+                            <span class="text-xs bg-[#f3e7da] px-3 py-2 rounded-lg">JavaScript</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 mt-6">
+
+                            <a href="https://karimaa-ab.github.io/Daret/" target="_blank" rel="noopener noreferrer"
+                              class="bg-[#704000] text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#8a5200] transition">
+                              Voir le site ↗
+                            </a>
+
+                            <a href="https://github.com/karimaa-ab/Daret" target="_blank" rel="noopener noreferrer"
+                               class="border border-[#704000] text-[#704000] px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#f3e2cf] transition">
+                               Voir le code ↗
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <!-- Project 4 : BookManager -->
+                <article class="group bg-[#fffaf4] rounded-2xl border border-[#ead8c4] overflow-hidden hover:shadow-xl hover:-translate-y-1 transition duration-300">
+
+                    <div class="h-48 bg-gradient-to-br from-[#805018] to-[#c18a45] flex items-center justify-center">
+                        <span class="text-5xl font-extrabold text-white">BookManager.</span>
+                    </div>
+
+                   <div class="p-7">
+                        <span class="text-xs font-semibold text-[#704000] bg-[#f3e2cf] px-3 py-1.5 rounded-full">Gestion de bibliothèque</span>
+
+                        <h3 class="text-xl font-bold text-[#21180f] mt-5">BookManager</h3>
+
+                        <p class="text-[#74675a] text-sm leading-7 mt-3">Projet de gestion de livres réalisé dans le cadre de mon apprentissage.</p>
+
+                        <div class="flex flex-wrap gap-2 mt-5">
+                            <span class="text-xs bg-[#f3e7da] px-3 py-2 rounded-lg">HTML</span>
+                            <span class="text-xs bg-[#f3e7da] px-3 py-2 rounded-lg">CSS</span>
+                            <span class="text-xs bg-[#f3e7da] px-3 py-2 rounded-lg">JavaScript</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 mt-6">
+
+                            <a href="https://karimaa-ab.github.io/book-manager/" target="_blank" rel="noopener noreferrer"
+                               class="bg-[#704000] text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#8a5200] transition">
+                               Voir le site ↗
+                            </a>
+
+                            <a href="https://github.com/karimaa-ab/book-manager.git"
+                                class="border border-[#704000] text-[#704000] px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#f3e2cf] transition">
+                                Voir le code ↗
+                            </a>
+
+                        </div>
+                    </div>
+                </article>
+              </div>
+            </div>
+        </section>
+        <!-- EDUCATION SECTION -->
+        <section id="formation" class="py-24 bg-[#fff0df]">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-14">
+
+                    <p class="text-[#704000] font-semibold text-sm uppercase tracking-widest">
+                        Mon parcours académique
+                    </p>
+
+                    <h2 class="text-3xl sm:text-4xl font-bold text-[#21180f] mt-3">
+                        Formation
+                    </h2>
+
+                    <div class="w-16 h-1 bg-[#8a5200] rounded-full mx-auto mt-5"></div>
+
+                </div>
+                <div class="max-w-2xl mx-auto space-y-6">
+
+                    <div class="bg-[#fffaf4] p-7 rounded-2xl border border-[#ead8c4]">
+
+                        <div class="flex gap-5">
+
+                            <div class="w-12 h-12 shrink-0 bg-[#f3e2cf] rounded-xl flex items-center justify-center text-[#704000] text-xl">
+                                🎓
+                            </div>
+
+                            <div>
+
+                                <h3 class="font-bold text-lg text-[#21180f]">
+                                    Développement Web
+                                </h3>
+
+                                <p class="text-[#704000] font-medium mt-2">
+                                    YouCode
+                                </p>
+
+                                <p class="text-sm text-[#74675a] mt-2">
+                                    Première année de formation : apprentissage des bases du développement web et réalisation de projets pratiques.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="bg-[#fffaf4] p-7 rounded-2xl border border-[#ead8c4]">
+
+                    <div class="flex gap-5">
+
+                        <div class="w-12 h-12 shrink-0 bg-[#f3e2cf] rounded-xl flex items-center justify-center text-[#704000] text-xl">📈</div>
+
+                        <div>
+
+                            <h3 class="font-bold text-lg text-[#21180f]">Formation en ligne en trading</h3>
+
+                            <p class="text-[#704000] font-medium mt-2">2025</p>
+
+                            <p class="text-sm text-[#74675a] mt-2">Formation en ligne consacrée à la découverte du trading et des marchés financiers.</p>
+
+                        </div>
+
+                    </div>
+
+                    </div>
+
+                    <div class="bg-[#fffaf4] p-7 rounded-2xl border border-[#ead8c4]">
+
+                        <div class="flex gap-5">
+
+                            <div class="w-12 h-12 shrink-0 bg-[#f3e2cf] rounded-xl flex items-center justify-center text-[#704000] text-xl">
+                                📚
+                            </div>
+
+                            <div>
+                                <h3 class="font-bold text-lg text-[#21180f]">
+                                    Baccalauréat Sciences Physiques
+                                </h3>
+
+                                <p class="text-[#704000] font-medium mt-2">
+                                    2024
+                                </p>
+                                <p class="text-sm text-[#74675a] mt-2">
+                                    Baccalauréat en sciences physiques.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-24">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+
+                <p class="text-[#704000] font-semibold text-sm uppercase tracking-widest">
+                    Travaillons ensemble
+                </p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#21180f] mt-4">
+                    Entrons en contact
+                </h2>
+                <p class="text-[#74675a] mt-6 leading-7 max-w-xl mx-auto">
+                    Vous avez une opportunité, un projet ou simplement envie d'échanger ? N'hésitez pas à me contacter.
+                </p>
+                <a href="mailto:abhkarima091@gmail.com"
+                   class="inline-flex items-center gap-2 mt-9 bg-[#8a5200] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#4a2b0b] transition shadow-lg shadow-[#704000]/20">
+                    ✉ Me contacter par email
+                </a>
+                <div class="flex justify-center gap-7 mt-10 text-sm font-medium text-[#74675a]">
+
+                    <a href="https://github.com/karimaa-ab" target="_blank" rel="noopener noreferrer" class="hover:text-[#8a5200]">
+                        GitHub ↗
+                    </a>
+                    <a href="https://www.linkedin.com/in/karima-abouhafsse-05377b450/" target="_blank" rel="noopener noreferrer" class="hover:text-[#8a5200]">
+                        LinkedIn ↗
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-[#4a2b0b] text-white py-7">
+
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+
+            <p class="font-bold text-lg">
+                Karima<span class="text-[#e8bd82]">.</span>
+            </p>
+
+            <p class="text-sm text-[#d8c3aa] text-center">
+                © 2026 Karima. Tous droits réservés.
+            </p>
+
+            <a href="#accueil" class="text-sm text-[#e8bd82] hover:text-[#f5d8ae]">
+                Retour en haut ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
